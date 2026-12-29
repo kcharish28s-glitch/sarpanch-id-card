@@ -48,7 +48,9 @@ td{padding:3px 0;height:42px;white-space:nowrap}td.l{width:236px}td.c{width:30px
 <label for="ad">ఆధార్ నంబరు (ఖాళీగా వదిలితే కార్డులో రాదు)</label>
 <input id="ad" inputmode="numeric" placeholder="XXXX XXXX XXXX">
 <div class="r"><div><label for="mn">మండలం</label><input id="mn" value="మొవ్వ"></div>
-<div><label for="tn">పదవీ కాలం</label><input id="tn" value="2026- 2031"></div></div>
+<div><label for="jl">జిల్లా</label><input id="jl" value="కృష్ణా"></div></div>
+<label for="tn">పదవీ కాలం</label><input id="tn" value="2026- 2031">
+<label for="dof">సంతకం చేసే అధికారి కార్యాలయం (జిల్లా పంచాయతీ అధికారి కింద లైను)</label><input id="dof" value="కృష్ణాజిల్లా, మచిలీపట్నం">
 <label>ఫోటో</label>
 <label class="pbtn" for="f1">గ్యాలరీ నుండి ఫోటో ఎంచుకోండి</label>
 <input class="hid" id="f1" type="file">
@@ -60,7 +62,7 @@ td{padding:3px 0;height:42px;white-space:nowrap}td.l{width:236px}td.c{width:30px
 <div class="t1">ఆంధ్రప్రదేశ్ ప్రభుత్వం</div><div class="t2">పంచాయతీరాజ్ గ్రామీణాభివృద్ధి శాఖ</div>
 <div class="bn">సర్పంచ్ గుర్తింపు కార్డు</div><div class="pb" id="pb"><span class="ph">ఫోటో</span></div>
 <table id="tb"></table>
-<div class="f1">సర్పంచ్ సంతకం</div><div class="f2">జిల్లా పంచాయతీ అధికారి<br>కృష్ణాజిల్లా, మచిలీపట్నం</div>
+<div class="f1">సర్పంచ్ సంతకం</div><div class="f2">జిల్లా పంచాయతీ అధికారి<br><span id="dot">కృష్ణాజిల్లా, మచిలీపట్నం</span></div>
 </div></div>
 <button id="sv">కార్డు ఇమేజ్ గా సేవ్ చేయి</button>
 <div id="out"></div>
@@ -70,14 +72,15 @@ td{padding:3px 0;height:42px;white-space:nowrap}td.l{width:236px}td.c{width:30px
 const $=i=>document.getElementById(i);let photoUrl=null;
 function fit(){const w=$('wrap').clientWidth,s=w/1056;$('card').style.transform='scale('+s+')';$('wrap').style.height=(843*s)+'px'}
 function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
-function rows(){const R=[['పేరు (సర్పంచ్)',$('nm').value,'rd','rd',1],['గ్రామ పంచాయతీ',$('gp').value,'bl','kk'],['మండలం',$('mn').value,'bl','kk'],['జిల్లా','కృష్ణా','bl','kk'],['సెల్ నంబరు',$('ph').value,'bl','rd'],['ఆధార్ నంబరు',$('ad').value,'bl','bl'],['పదవీ కాలం',$('tn').value,'bl','bl'],['రక్త వర్గం',$('bg').value,'rd','bl']];
+function rows(){const R=[['పేరు (సర్పంచ్)',$('nm').value,'rd','rd',1],['గ్రామ పంచాయతీ',$('gp').value,'bl','kk'],['మండలం',$('mn').value,'bl','kk'],['జిల్లా',$('jl').value,'bl','kk'],['సెల్ నంబరు',$('ph').value,'bl','rd'],['ఆధార్ నంబరు',$('ad').value,'bl','bl'],['పదవీ కాలం',$('tn').value,'bl','bl'],['రక్త వర్గం',$('bg').value,'rd','bl']];
+ $('dot').innerHTML=esc($('dof').value)||'&nbsp;';
  $('tb').innerHTML=R.filter(r=>r[4]||r[1].trim()).map(r=>'<tr><td class="l '+r[2]+'">'+r[0]+'</td><td class="c kk">:</td><td class="'+r[3]+'">'+(esc(r[1])||'&nbsp;')+'</td></tr>').join('')}
 function setPhoto(){const pb=$('pb');pb.textContent='';if(photoUrl){const i=document.createElement('img');i.src=photoUrl;pb.appendChild(i)}else{const s=document.createElement('span');s.className='ph';s.textContent='ఫోటో';pb.appendChild(s)}}
 function pick(f){const st=$('fs');if(!f)return;st.textContent='Photo load avtondi...';
  const r=new FileReader();r.onerror=()=>{st.textContent='Photo load kaaledu. Vere photo try cheyandi.'};
  r.onload=()=>{const i=new Image();i.onload=()=>{photoUrl=r.result;setPhoto();st.textContent='Photo ready'};i.onerror=()=>{st.textContent='Ee photo format support ledu. JPG/PNG photo pettandi.'};i.src=r.result};r.readAsDataURL(f)}
 for(const id of ['f1','f2'])$(id).addEventListener('change',e=>pick(e.target.files&&e.target.files[0]));
-for(const id of ['gp','nm','ph','bg','ad','mn','tn'])$(id).addEventListener('input',rows);
+for(const id of ['gp','nm','ph','bg','ad','mn','jl','tn','dof'])$(id).addEventListener('input',rows);
 $('sv').onclick=async()=>{const st=$('fs');st.textContent='Image tayaru avtondi...';
  try{await document.fonts.ready;$('card').style.transform='none';
   const cv=await html2canvas($('card'),{scale:1,backgroundColor:'#fff',useCORS:true});fit();
