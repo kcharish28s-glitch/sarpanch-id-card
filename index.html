@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="te"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ID Card Maker (Sarpanch, MPTC, Ward Member) - Movva Mandal</title>
-<meta name="claude:search" content="A form that makes a Telugu identity card for a Sarpanch, MPTC member or ward member. Type the details, add a photo, and the green and white card updates live. Save it as an image.">
+<title>ID Card Maker (Sarpanch, MPTC, Ward Member, PDO) - Movva Mandal</title>
+<meta name="claude:search" content="A form that makes a Telugu identity card for a Sarpanch, MPTC member, ward member or Panchayat Development Officer. Type the details, add a photo, and the green and white card updates live. Save it as an image.">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--g:#14532d;--bg:#f6f7f4;--tx:#1b1b1b;--ln:#d5d9d0}
@@ -18,7 +18,7 @@ input,select{width:100%;padding:10px;font:inherit;font-size:16px;border:1px soli
 .hid{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 button{margin-top:10px;width:100%;padding:12px;font:inherit;font-weight:700;font-size:16px;border:0;border-radius:8px;background:var(--g);color:#fff}
 .n{font-size:12px;opacity:.75;margin-top:6px}
-.pt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.pt{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:4px}
 .pt label{margin:0;padding:10px 4px;text-align:center;border:1px solid var(--ln);border-radius:8px;font-size:14px;cursor:pointer}
 .pt input{position:absolute;opacity:0;width:1px;height:1px}
 .pt input:checked+span{color:#fff}
@@ -46,8 +46,9 @@ td{padding:3px 0;height:42px;white-space:nowrap}td.l{width:236px;padding-right:1
 <h1 id="hd">సర్పంచ్ గుర్తింపు కార్డు తయారీ - మొవ్వ మండలం</h1>
 <p class="s">Details type chesi, photo pettandi. Card kinda live ga maaruthundi.</p>
 <label id="ptl">పదవి</label>
-<div class="pt" role="radiogroup" aria-labelledby="ptl"><label><input type="radio" name="pt" value="sp" checked><span>సర్పంచ్</span></label><label><input type="radio" name="pt" value="mp"><span>ఎం.పి.టి.సి. సభ్యులు</span></label><label><input type="radio" name="pt" value="wm"><span>వార్డు సభ్యులు</span></label></div>
+<div class="pt" role="radiogroup" aria-labelledby="ptl"><label><input type="radio" name="pt" value="sp" checked><span>సర్పంచ్</span></label><label><input type="radio" name="pt" value="mp"><span>ఎం.పి.టి.సి. సభ్యులు</span></label><label><input type="radio" name="pt" value="wm"><span>వార్డు సభ్యులు</span></label><label><input type="radio" name="pt" value="pd"><span>పంచాయతీ అభివృద్ధి అధికారి</span></label></div>
 <div id="xw" hidden><label for="wn">వార్డు నంబరు</label><input id="wn" inputmode="numeric" placeholder="ఉదా: 5"></div>
+<div id="xe" hidden><label for="eid">ఉద్యోగి ఐ.డి. నంబరు (ఖాళీగా వదిలితే కార్డులో రాదు)</label><input id="eid"></div>
 <div id="xm" hidden><label for="mc">ఎం.పి.టి.సి. ప్రాదేశిక నియోజకవర్గం</label><input id="mc" placeholder="ఉదా: కోసూరు"></div>
 <label for="gp">గ్రామ పంచాయతీ</label>
 <input id="gp" list="gpl" value="కోసూరు"><datalist id="gpl"><option value="అవురుపూడి"><option value="అయ్యంకి"><option value="బర్లపూడి"><option value="భట్లపెనుమర్రు"><option value="చినముత్తేవి"><option value="గూడపాడు"><option value="కాజ"><option value="పెద్దరాయిడితోట"><option value="కోసూరు"><option value="కూచిపూడి"><option value="మొవ్వ"><option value="మొవ్వపాలెం"><option value="మంత్రిపాలెం"><option value="నిడుమోలు"><option value="పాలంకిపాడు"><option value="కొండవరం"><option value="పెదముత్తేవి"><option value="పెదపూడి"><option value="పెదసనగల్లు"><option value="వేములమాడ"><option value="యడ్డనపూడి"></datalist>
@@ -59,7 +60,7 @@ td{padding:3px 0;height:42px;white-space:nowrap}td.l{width:236px;padding-right:1
 <input id="ad" inputmode="numeric" placeholder="XXXX XXXX XXXX">
 <div class="r"><div><label for="mn">మండలం</label><input id="mn" value="మొవ్వ"></div>
 <div><label for="jl">జిల్లా</label><input id="jl" value="కృష్ణా"></div></div>
-<label for="tn">పదవీ కాలం</label><input id="tn" value="2026- 2031">
+<div id="xt"><label for="tn">పదవీ కాలం</label><input id="tn" value="2026- 2031"></div>
 <div id="xd"><label for="dof">సంతకం చేసే అధికారి కార్యాలయం (జిల్లా పంచాయతీ అధికారి కింద లైను)</label><input id="dof" value="కృష్ణాజిల్లా, మచిలీపట్నం"></div>
 <div id="xo" hidden><label for="mof">సంతకం చేసే అధికారి (మండల పరిషత్ అభివృద్ధి అధికారి కింద లైను)</label><input id="mof" value="మొవ్వ"></div>
 <label>ఫోటో</label>
@@ -81,7 +82,7 @@ td{padding:3px 0;height:42px;white-space:nowrap}td.l{width:236px;padding-right:1
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const $=i=>document.getElementById(i);let photoUrl=null,mofEdited=false;
-const P={sp:{t:'సర్పంచ్',f:'Sarpanch'},mp:{t:'ఎం.పి.టి.సి.',f:'MPTC'},wm:{t:'వార్డు',f:'Ward_Member'}};
+const P={sp:{t:'సర్పంచ్',f:'Sarpanch'},mp:{t:'ఎం.పి.టి.సి.',f:'MPTC'},wm:{t:'వార్డు',f:'Ward_Member'},pd:{t:'పంచాయతీ అభివృద్ధి అధికారి',f:'PDO'}};
 function post(){const c=document.querySelector('input[name=pt]:checked');return c?c.value:'sp'}
 function fem(){return /^\s*(శ్రీమతి|కుమారి)/.test($('nm').value)}
 function mem(){return fem()?'సభ్యురాలి':'సభ్యుని'}
@@ -89,15 +90,15 @@ function fitTb(){const t=$('tb'),c=t.rows[0]&&t.rows[0].cells[2];if(!c)return;le
 function fitBn(){const b=$('bn');let f=40;b.style.fontSize=f+'px';while(b.scrollWidth>b.clientWidth&&f>24){f-=1;b.style.fontSize=f+'px'}}
 function fit(){const w=$('wrap').clientWidth,s=w/1056;$('card').style.transform='scale('+s+')';$('wrap').style.height=(843*s)+'px'}
 function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
-function rows(){const k=post(),sp=k==='sp',who=sp?'సర్పంచ్':P[k].t+' '+mem();
- const nl=sp?'పేరు (సర్పంచ్)':k==='mp'?'పేరు (ఎం.పి.టి.సి.)':'పేరు (వార్డు సభ్యులు)';
- $('hd').textContent=(sp?'సర్పంచ్':k==='mp'?'ఎం.పి.టి.సి. సభ్యుల':'వార్డు సభ్యుల')+' గుర్తింపు కార్డు తయారీ - మొవ్వ మండలం';
+function rows(){const k=post(),pd=k==='pd',sp=k==='sp'||pd,who=k==='sp'?'సర్పంచ్':pd?P.pd.t:P[k].t+' '+mem();
+ const nl=k==='sp'?'పేరు (సర్పంచ్)':pd?'పేరు':k==='mp'?'పేరు (ఎం.పి.టి.సి.)':'పేరు (వార్డు సభ్యులు)';
+ $('hd').textContent=(k==='sp'?'సర్పంచ్':pd?P.pd.t:k==='mp'?'ఎం.పి.టి.సి. సభ్యుల':'వార్డు సభ్యుల')+' గుర్తింపు కార్డు తయారీ - మొవ్వ మండలం';
  $('nml').textContent=nl;$('bn').textContent=who+' గుర్తింపు కార్డు';$('f1t').textContent=who+' సంతకం';
- $('xw').hidden=k!=='wm';$('xm').hidden=k!=='mp';$('xd').hidden=!sp;$('xo').hidden=sp;
+ $('xw').hidden=k!=='wm';$('xm').hidden=k!=='mp';$('xd').hidden=!sp;$('xo').hidden=sp;$('xe').hidden=!pd;$('xt').hidden=pd;
  if(!mofEdited)$('mof').value=$('mn').value;
  $('oft').textContent=sp?'జిల్లా పంచాయతీ అధికారి':'మండల పరిషత్ అభివృద్ధి అధికారి';
- const X=k==='wm'?[['వార్డు నంబరు',$('wn').value,'bl','kk']]:k==='mp'?[['ప్రాదేశిక నియోజకవర్గం',$('mc').value,'bl','kk']]:[];
- const R=[[nl,$('nm').value,'rd','rd',1],...X,['గ్రామ పంచాయతీ',$('gp').value,'bl','kk'],['మండలం',$('mn').value,'bl','kk'],['జిల్లా',$('jl').value,'bl','kk'],['సెల్ నంబరు',$('ph').value,'bl','rd'],['ఆధార్ నంబరు',$('ad').value,'bl','bl'],['పదవీ కాలం',$('tn').value,'bl','bl'],['రక్త వర్గం',$('bg').value,'rd','bl']];
+ const X=k==='wm'?[['వార్డు నంబరు',$('wn').value,'bl','kk']]:k==='mp'?[['ప్రాదేశిక నియోజకవర్గం',$('mc').value,'bl','kk']]:pd?[['ఉద్యోగి ఐ.డి.',$('eid').value,'bl','kk']]:[];
+ const R=[[nl,$('nm').value,'rd','rd',1],...X,['గ్రామ పంచాయతీ',$('gp').value,'bl','kk'],['మండలం',$('mn').value,'bl','kk'],['జిల్లా',$('jl').value,'bl','kk'],['సెల్ నంబరు',$('ph').value,'bl','rd'],['ఆధార్ నంబరు',$('ad').value,'bl','bl'],['పదవీ కాలం',pd?'':$('tn').value,'bl','bl'],['రక్త వర్గం',$('bg').value,'rd','bl']];
  $('dot').innerHTML=esc(sp?$('dof').value:$('mof').value)||'&nbsp;';fitBn();
  $('tb').innerHTML=R.filter(r=>r[4]||r[1].trim()).map(r=>'<tr><td class="l '+r[2]+'">'+r[0]+'</td><td class="c kk">:</td><td class="'+r[3]+'">'+(esc(r[1])||'&nbsp;')+'</td></tr>').join('');fitTb()}
 function setPhoto(){const pb=$('pb');pb.textContent='';if(photoUrl){const i=document.createElement('img');i.src=photoUrl;pb.appendChild(i)}else{const s=document.createElement('span');s.className='ph';s.textContent='ఫోటో';pb.appendChild(s)}}
@@ -105,7 +106,7 @@ function pick(f){const st=$('fs');if(!f)return;st.textContent='Photo load avtond
  const r=new FileReader();r.onerror=()=>{st.textContent='Photo load kaaledu. Vere photo try cheyandi.'};
  r.onload=()=>{const i=new Image();i.onload=()=>{photoUrl=r.result;setPhoto();st.textContent='Photo ready'};i.onerror=()=>{st.textContent='Ee photo format support ledu. JPG/PNG photo pettandi.'};i.src=r.result};r.readAsDataURL(f)}
 for(const id of ['f1','f2'])$(id).addEventListener('change',e=>pick(e.target.files&&e.target.files[0]));
-for(const id of ['gp','nm','ph','bg','ad','mn','jl','tn','dof','wn','mc'])$(id).addEventListener('input',rows);
+for(const id of ['gp','nm','ph','bg','ad','mn','jl','tn','dof','wn','mc','eid'])$(id).addEventListener('input',rows);
 $('mof').addEventListener('input',()=>{mofEdited=true;rows()});
 for(const r of document.querySelectorAll('input[name=pt]'))r.addEventListener('change',rows);
 $('sv').onclick=async()=>{const st=$('fs');st.textContent='Image tayaru avtondi...';
