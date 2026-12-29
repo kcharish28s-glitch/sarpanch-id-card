@@ -86,7 +86,7 @@ const P={sp:{t:'సర్పంచ్',f:'Sarpanch'},mp:{t:'ఎం.పి.టి
 function post(){const c=document.querySelector('input[name=pt]:checked');return c?c.value:'sp'}
 function fem(){return /^\s*(శ్రీమతి|కుమారి)/.test($('nm').value)}
 function mem(){return fem()?'సభ్యురాలి':'సభ్యుని'}
-function fitTb(){const t=$('tb'),c=t.rows[0]&&t.rows[0].cells[2];if(!c)return;let f=30;c.style.fontSize=f+'px';while(t.offsetWidth>690&&f>20){f-=1;c.style.fontSize=f+'px'}}
+function fitTb(){const t=$('tb');for(const r of t.rows){const c=r.cells[2];if(!c)continue;let f=30;c.style.fontSize=f+'px';while(c.offsetLeft+c.offsetWidth>690&&f>18){f-=1;c.style.fontSize=f+'px'}}}
 function fitBn(){const b=$('bn');let f=40;b.style.fontSize=f+'px';while(b.scrollWidth>b.clientWidth&&f>24){f-=1;b.style.fontSize=f+'px'}}
 function fit(){const w=$('wrap').clientWidth,s=w/1056;$('card').style.transform='scale('+s+')';$('wrap').style.height=(843*s)+'px'}
 function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
@@ -97,7 +97,7 @@ function rows(){const k=post(),pd=k==='pd',sp=k==='sp'||pd,who=k==='sp'?'సర�
  $('xw').hidden=k!=='wm';$('xm').hidden=k!=='mp';$('xd').hidden=!sp;$('xo').hidden=sp;$('xe').hidden=!pd;$('xt').hidden=pd;
  if(!mofEdited)$('mof').value=$('mn').value;
  $('oft').textContent=sp?'జిల్లా పంచాయతీ అధికారి':'మండల పరిషత్ అభివృద్ధి అధికారి';
- const X=k==='wm'?[['వార్డు నంబరు',$('wn').value,'bl','kk']]:k==='mp'?[['ప్రాదేశిక నియోజకవర్గం',$('mc').value,'bl','kk']]:pd?[['ఉద్యోగి ఐ.డి.',$('eid').value,'bl','kk']]:[];
+ const X=k==='wm'?[['వార్డు నంబరు',$('wn').value,'bl','kk']]:k==='mp'?[['ప్రాదేశిక నియోజకవర్గం',$('mc').value,'bl','kk']]:pd?[['హోదా','Panchayat Development Officer','bl','kk'],['ఉద్యోగి ఐ.డి.',$('eid').value,'bl','kk']]:[];
  const R=[[nl,$('nm').value,'rd','rd',1],...X,['గ్రామ పంచాయతీ',$('gp').value,'bl','kk'],['మండలం',$('mn').value,'bl','kk'],['జిల్లా',$('jl').value,'bl','kk'],['సెల్ నంబరు',$('ph').value,'bl','rd'],['ఆధార్ నంబరు',$('ad').value,'bl','bl'],['పదవీ కాలం',pd?'':$('tn').value,'bl','bl'],['రక్త వర్గం',$('bg').value,'rd','bl']];
  $('dot').innerHTML=esc(sp?$('dof').value:$('mof').value)||'&nbsp;';fitBn();
  $('tb').innerHTML=R.filter(r=>r[4]||r[1].trim()).map(r=>'<tr><td class="l '+r[2]+'">'+r[0]+'</td><td class="c kk">:</td><td class="'+r[3]+'">'+(esc(r[1])||'&nbsp;')+'</td></tr>').join('');fitTb()}
